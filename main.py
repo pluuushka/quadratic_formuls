@@ -52,16 +52,16 @@ for n in n_values:
 
     # Newton-Cotec
     for j in range(n):
-        a_i = a + j * h
-        b_i = a + (j + 1) * h
+        a_i = j * h
+        b_i = (j + 1) * h
         z_i = (a_i + b_i) / 2.0
 
         x_values = [a_i, z_i, b_i]
-        A = coefs_newton_cotec(n, 3, alpha, beta, a_i, b_i)
 
+
+        A = coefs_newton_cotec(n, 3, alpha, beta, a_i, b_i)
         for i in range(3):
-            result_newton_cotec += A[i] * f(x_values[i])
-            print("result nc = ", result_newton_cotec)
+            result_newton_cotec += A[i] * f(x_values[i] + a) 
 
     errors_newton_cotec.append(abs(result_newton_cotec - integral_p))
     
@@ -70,16 +70,15 @@ h = (b - a) / k
 result_hauss = 0
 for j in range(k):
     
-    a_i = a + j * h
-    b_i = a + (j + 1) * h
+    a_i = j * h
+    b_i = (j + 1) * h
 
-    print(f"a_i, b_i = {a_i:.6f}, {b_i:.6f}")
-    A = coef_of_quadratic_formula(k, 3, alpha, beta, a_i, b_i)
+    A = coef_of_quadratic_formula(3, alpha, beta, a_i, b_i)
         
-    x_values = cardano(k, 3, alpha, beta, a_i, b_i)
+    x_values = cardano(3, alpha, beta, a_i, b_i)
 
     for i in range(3):
-        result_hauss += A[i] * f(x_values[i])
+        result_hauss += A[i] * f(x_values[i] + a)
 
 print(f"Gauss = {result_hauss}")
 

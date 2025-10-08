@@ -1,4 +1,5 @@
 import math
+import numpy as np
 
 a = 1.1
 b = 2.5
@@ -9,8 +10,16 @@ def generate_terms(n, a, b):
     h = (b - a) / n
     return [a + (i + 0.5) * h for i in range(n)]
 
+# poids function
+def p(x):
+    return (x - a)**(-alpha)
+
 def f(x):
-    return 0.5 * math.cos(2 * x) * math.exp(2 * x / 5) + 2.4 * math.sin(1.5 * x) * math.exp(-6 * x) + 6 * x
+    return 0.5 * np.cos(2 * x) * np.exp(0.4 * x) + 2.4 * np.sin(1.5 * x) * np.exp(-6 * x) + 6 * x
+
+def F(x):
+    t = x + a
+    return f(t) * p(t)
 
 def medium_rectangle(n, a, b):
     h = (b - a) / n
