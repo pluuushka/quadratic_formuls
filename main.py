@@ -18,7 +18,7 @@ integral = 14.273141
 # F(2.5) - F(1.1), where F is integral with p(x)
 integral_p = 18.6029
  
-n_values = [10, 20, 50, 100, 150]
+n_values = [5, 10, 20, 50, 100]
 
 
 
@@ -27,7 +27,7 @@ errors_left_rec = []
 errors_trap = []
 errors_simpson = []
 errors_newton_cotec = []
-
+errors_hauss = []
 
 
 for n in n_values:
@@ -49,11 +49,13 @@ for n in n_values:
 
     h = (b - a) / n
     result_newton_cotec = 0
+    result_hauss = 0
 
-    # Newton-Cotec
+    # Newton-Cotec and Hauus 
     for j in range(n):
-        a_i = j * h
-        b_i = (j + 1) * h
+        # Newton-Cotec
+        a_i = a + j * h
+        b_i = a + (j + 1) * h
         z_i = (a_i + b_i) / 2.0
 
         x_values = [a_i, z_i, b_i]
@@ -61,33 +63,29 @@ for n in n_values:
 
         A = coefs_newton_cotec(n, 3, alpha, beta, a_i, b_i)
         for i in range(3):
-            result_newton_cotec += A[i] * f(x_values[i] + a) 
+            result_newton_cotec += A[i] * f(x_values[i])
+
+    for k in range(n):
+        # Here Hauss is starting
+        a_i = k * h
+        b_i = (k + 1) * h
+
+        A = coef_of_quadratic_formula(3, alpha, beta, a_i, b_i)
+            
+        x_values = cardano(3, alpha, beta, a_i, b_i)
+
+        for i in range(3):
+            result_hauss += A[i] * f(x_values[i] + a)
 
     errors_newton_cotec.append(abs(result_newton_cotec - integral_p))
-    
-
-h = (b - a) / k
-result_hauss = 0
-for j in range(k):
-    
-    a_i = j * h
-    b_i = (j + 1) * h
-
-    A = coef_of_quadratic_formula(3, alpha, beta, a_i, b_i)
-        
-    x_values = cardano(3, alpha, beta, a_i, b_i)
-
-    for i in range(3):
-        result_hauss += A[i] * f(x_values[i] + a)
-
-print(f"Gauss = {result_hauss}")
+    errors_hauss.append(abs(result_hauss - integral_p))
 
 plt.figure(figsize=(10, 6))
 plt.plot(n_values, errors_med_rec, 'o-', label='Medium Rectangle')
 plt.plot(n_values, errors_left_rec, 's-', label='Left Rectangle')
 plt.plot(n_values, errors_trap, '^-', label='Trapezoid')
 plt.plot(n_values, errors_simpson, 'd-', label='Simpson')
-plt.plot(n_values, errors_newton_cotec, 'x-', label='Newton-Cotec')
+
 
 plt.xlabel('Number of intervals (n)')
 plt.ylabel('Absolute Error')
@@ -102,7 +100,24 @@ plt.grid(True)
 plt.savefig('integration_errors.png', dpi=300, bbox_inches='tight')
 plt.close()
 
+plt.figure(figsize=(10,6))
+plt.plot(n_values, errors_newton_cotec, 'x-', label='Newton-Cotec')
+plt.plot(n_values, errors_hauss, 'D-', label='Hauss')
+plt.xlabel('Number of intervals (n)')
+plt.ylabel('Absolute Error')
+plt.title('Comparison of Hauss and Cotec Methods')
+plt.yscale('log') 
+plt.xscale('log')
+
+plt.xticks(n_values, [str(n) for n in n_values])
+plt.legend()
+plt.grid(True)
+plt.savefig('hauss_and_cotec_errors.png', dpi=300, bbox_inches='tight')
+plt.close()
+
+
 print("Graphic saved as 'integration_errors.png'")
+print("Graphic saved as 'hauss_and_cotec_errors.png'")
 
 
 

@@ -10,10 +10,10 @@ def moments(n, alpha, beta, a_i, b_i):
         
         # integral t^{i-alpha} dt = t^{i-alpha+1}/(i-alpha+1)
         power = i - alpha + 1
-        print(b_i, a_i)
+      #  print(b_i, a_i)
         m_values[i] = (b_i**power - a_i**power) / power
     
-        print("m[i] =", m_values[i])
+       # print("m[i] =", m_values[i])
     return m_values
 
 # calculate coefs
