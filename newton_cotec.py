@@ -3,7 +3,7 @@ import math
 
 # calculating momets for Newton-Cotec formula, all help formuls are from help files 
 # Newton-Cotec, unlike Hauss, don't use t = x - a, well, we working on start segment of integration
-def moments(k, n, alpha, beta, a_i, b_i):
+def moments(alpha, beta, a_i, b_i):
 
     m_values = [0, 0, 0]
 
@@ -14,10 +14,10 @@ def moments(k, n, alpha, beta, a_i, b_i):
     return m_values
 
 # final calculating
-def coefs_newton_cotec(k, n, alpha, beta, a_i, b_i):
+def coefs_newton_cotec(alpha, beta, a_i, b_i):
 
     A = [0, 0, 0]
-    m_values = moments(k, n, alpha, beta, a_i, b_i)
+    m_values = moments(alpha, beta, a_i, b_i)
 
     z_i = (a_i + b_i) / 2.0
 

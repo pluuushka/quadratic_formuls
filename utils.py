@@ -18,8 +18,7 @@ def f(x):
     return 0.5 * np.cos(2 * x) * np.exp(0.4 * x) + 2.4 * np.sin(1.5 * x) * np.exp(-6 * x) + 6 * x
 
 def F(x):
-    t = x + a
-    return f(t) * p(t)
+    return f(x) * p(x)
 
 def medium_rectangle(n, a, b):
     h = (b - a) / n

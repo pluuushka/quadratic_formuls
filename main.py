@@ -2,9 +2,12 @@ import numpy as np
 from utils import *
 from hauss import *
 from newton_cotec import *
+from richardson_eitken_newton_cotec import *
+from richardson_eitken_hauss import * 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import scipy.integrate as spi
 
 a = 1.1
 b = 2.5
@@ -13,10 +16,10 @@ beta = 0
 k = 100
 
 # F(2.5) - F(1.1), where F is integral
-integral = 14.273141 
+integral, error_estimate_1 = spi.quad(f, 1.1, 2.5)
 
 # F(2.5) - F(1.1), where F is integral with p(x)
-integral_p = 18.6029
+integral_p, error_estimate = spi.quad(F, 1.1, 2.5)
  
 n_values = [5, 10, 20, 50, 100]
 
@@ -61,7 +64,7 @@ for n in n_values:
         x_values = [a_i, z_i, b_i]
 
 
-        A = coefs_newton_cotec(n, 3, alpha, beta, a_i, b_i)
+        A = coefs_newton_cotec(alpha, beta, a_i, b_i)
         for i in range(3):
             result_newton_cotec += A[i] * f(x_values[i])
 
@@ -120,5 +123,11 @@ print("Graphic saved as 'integration_errors.png'")
 print("Graphic saved as 'hauss_and_cotec_errors.png'")
 
 
+######################################################################################################
+################################# THE SECOND PART OF LAB #############################################
+print("THE SECOND PART OF LAB HAVE ALREADY STARTED")
+start_h = 1.4
+richarson_eitken_newton_cotec(start_h)
+richardson_eitken_hauss(start_h)
 
 
